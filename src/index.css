@@ -1,0 +1,236 @@
+/* ================================================
+   GHAZI CONSTRUCTION — Structural Monolith Framework
+   Design System
+   ================================================ */
+
+/* --- CSS Custom Properties --- */
+:root {
+    /* Colors */
+    --color-base: #f6f4f1;
+    --color-slate: #1e2329;
+    --color-accent: #d4632a;
+    --color-stone: #e8e6e3;
+    --color-white: #ffffff;
+    --color-slate-light: #2a3038;
+    --color-slate-hover: #343b44;
+    --color-text: #1e2329;
+    --color-text-light: #5a6068;
+    --color-border: #d0cdc8;
+
+    /* Typography */
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* Spacing */
+    --section-padding: 120px 0;
+    --section-padding-mobile: 70px 0;
+    --container-width: 1240px;
+    --container-padding: 0 40px;
+
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.4s ease;
+    --transition-slow: 0.8s ease;
+    --transition-slower: 1.2s ease;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-base);
+    color: var(--color-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: var(--font-body);
+}
+
+input,
+textarea {
+    font-family: var(--font-body);
+    border: none;
+    outline: none;
+}
+
+/* --- Container --- */
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: var(--container-padding);
+}
+
+/* --- Typography --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--color-slate);
+}
+
+h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+}
+
+h3 {
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+}
+
+h4 {
+    font-size: clamp(1.1rem, 1.5vw, 1.4rem);
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-light);
+}
+
+/* --- Section Divider --- */
+.section-divider {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-border);
+}
+
+/* --- Section Number (design element) --- */
+.section-number {
+    font-family: var(--font-heading);
+    font-size: clamp(5rem, 10vw, 10rem);
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-border);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* --- CTA Button --- */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 40px;
+    background-color: var(--color-slate);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-normal);
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-accent);
+    transition: width var(--transition-normal);
+}
+
+.btn-primary:hover::after {
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-slate-light);
+}
+
+/* --- Scroll Animations --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.reveal-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    :root {
+        --container-padding: 0 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --container-padding: 0 20px;
+    }
+}

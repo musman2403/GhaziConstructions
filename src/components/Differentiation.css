@@ -1,0 +1,106 @@
+.differentiation {
+    padding: var(--section-padding);
+    background-color: var(--color-base)
+}
+
+.differentiation-header {
+    text-align: center;
+    margin-bottom: 60px;
+    max-width: var(--container-width);
+    margin-left: auto;
+    margin-right: auto;
+    padding: var(--container-padding)
+}
+
+.differentiation-header h2 {
+    margin-bottom: 16px
+}
+
+.differentiation-header p {
+    max-width: 500px;
+    margin: 0 auto
+}
+
+.differentiation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: var(--container-padding)
+}
+
+.diff-box {
+    border: 1px solid var(--color-border);
+    padding: 50px 36px;
+    background-color: var(--color-white);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+    position: relative;
+    overflow: hidden
+}
+
+.diff-box::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-normal)
+}
+
+.diff-box:hover::before {
+    transform: scaleX(1)
+}
+
+.diff-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, .08)
+}
+
+.diff-box-number {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--color-border);
+    line-height: 1;
+    margin-bottom: 24px;
+    transition: -webkit-text-stroke-color var(--transition-normal)
+}
+
+.diff-box:hover .diff-box-number {
+    -webkit-text-stroke-color: var(--color-accent)
+}
+
+.diff-box h3 {
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+    line-height: 1.25
+}
+
+.diff-box p {
+    font-size: .9rem;
+    line-height: 1.65;
+    color: var(--color-text-light)
+}
+
+@media(max-width:1024px) {
+    .differentiation-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px
+    }
+}
+
+@media(max-width:768px) {
+    .differentiation {
+        padding: var(--section-padding-mobile)
+    }
+
+    .diff-box {
+        padding: 36px 24px
+    }
+}
